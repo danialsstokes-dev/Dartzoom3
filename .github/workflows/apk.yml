@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o DartZoomAuto.zip
+      - run: unzip -o DartZoomAuto2.zip
       - run: |
           sed -i "s/applicationId 'com.dartzoom'/applicationId 'com.dartzoom.b${{ github.run_number }}'/" app/build.gradle
           sed -i -e 's/DatagramPacket p =/DatagramPacket pkt =/' -e 's/s.receive(p)/s.receive(pkt)/' -e 's/p.getLength()/pkt.getLength()/' app/src/main/java/com/dartzoom/MainActivity.java
