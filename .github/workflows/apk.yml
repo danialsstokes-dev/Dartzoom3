@@ -6,7 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o DartZoom.zip
-      - run: sed -i "s/applicationId 'com.dartzoom'/applicationId 'com.dartzoom2'/" app/build.gradle
+      - run: |
+          sed -i "s/applicationId 'com.dartzoom'/applicationId 'com.dartzoom3'/" app/build.gradle
+          sed -i -e "s/md.getUserMedia = async/const get = md.getUserMedia = async/" -e "s/await md.getUserMedia()/await get()/" app/src/main/assets/zoom.js
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
