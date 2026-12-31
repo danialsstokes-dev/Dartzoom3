@@ -8,7 +8,9 @@ jobs:
       - run: unzip -o DartZoomAuto2.zip
       - run: |
           sed -i "s/applicationId 'com.dartzoom'/applicationId 'com.dartzoom.b${{ github.run_number }}'/" app/build.gradle
-          sed -i -e 's/DatagramPacket p =/DatagramPacket pkt =/' -e 's/s.receive(p)/s.receive(pkt)/' -e 's/p.getLength()/pkt.getLength()/' app/src/main/java/com/dartzoom/MainActivity.java
+          r=app/src/main/java/com/dartzoom/ReaderService.java
+          sed -i -e 's/postDelayed(this, 500)/postDelayed(this, 150)/' -e 's/busy = true;/busy = true; Bitmap small = Bitmap.createScaledBitmap(bmp, bmp.getWidth() \/ 2, bmp.getHeight() \/ 2, true);/' -e 's/fromBitmap(bmp, 0)/fromBitmap(small, 0)/' -e 's/read(t, bmp.getWidth())/read(t, small.getWidth())/' $r
+          sed -i 's/cur\[k\])\*0.2/cur[k])*0.45/' app/src/main/assets/zoom.js
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
